@@ -1,0 +1,37 @@
+[sqlfluff]
+# Databricks SQL dialect
+dialect = databricks
+
+# Exclude patterns
+exclude_rules = None
+
+# Template settings
+templater = raw
+
+[sqlfluff:indentation]
+# Indentation with 4 spaces
+indent_unit = space
+tab_space_size = 4
+indented_joins = False
+indented_using_on = True
+template_blocks_indent = True
+
+[sqlfluff:layout:type:comma]
+# Commas should be trailing
+line_position = trailing
+
+[sqlfluff:rules:capitalisation.keywords]
+# Keywords in upper case
+capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.identifiers]
+# Identifiers can be any case
+extended_capitalisation_policy = consistent
+
+[sqlfluff:rules:capitalisation.functions]
+# Functions in upper case
+extended_capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.literals]
+# Literals can be any case
+capitalisation_policy = consistent

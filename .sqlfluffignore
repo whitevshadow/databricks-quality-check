@@ -1,0 +1,20 @@
+# Directories to exclude from SQLFluff linting
+.git/
+.venv/
+venv/
+__pycache__/
+.ruff_cache/
+*.pyc
+.pytest_cache/
+
+# Build and distribution
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Databricks
+.databricks/

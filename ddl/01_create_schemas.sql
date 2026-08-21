@@ -1,0 +1,7 @@
+CREATE CATALOG IF NOT EXISTS main;
+
+CREATE SCHEMA IF NOT EXISTS main.ecom_bronze;
+
+CREATE SCHEMA IF NOT EXISTS main.ecom_silver;
+
+CREATE SCHEMA IF NOT EXISTS main.ecom_gold;

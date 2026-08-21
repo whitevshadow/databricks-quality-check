@@ -1,0 +1,78 @@
+name: Code Quality Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    name: Quality CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install quality dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-quality.txt
+
+      - name: Run Ruff
+        run: |
+          echo "============================================================"
+          echo "RUFF - Python Linting"
+          echo "============================================================"
+          if [ -n "$(find . -name '*.py' -not -path './.git/*' 2>/dev/null | head -n 1)" ]; then
+            python -m ruff check .
+            echo "Ruff: PASS"
+          else
+            echo "No Python files found - skipping"
+          fi
+
+      - name: Run SQLFluff
+        run: |
+          echo "============================================================"
+          echo "SQLFLUFF - SQL Linting"
+          echo "============================================================"
+          if [ -n "$(find . -name '*.sql' -not -path './.git/*' 2>/dev/null | head -n 1)" ]; then
+            python -m sqlfluff lint .
+            echo "SQLFluff: PASS"
+          else
+            echo "No SQL files found - skipping"
+          fi
+
+      - name: Run Yamllint
+        run: |
+          echo "============================================================"
+          echo "YAMLLINT - YAML Linting"
+          echo "============================================================"
+          python -m yamllint -c .yamllint.yml .
+          echo "Yamllint: PASS"
+
+      - name: Run Pytest
+        run: |
+          echo "============================================================"
+          echo "PYTEST - Unit Tests"
+          echo "============================================================"
+          if [ -z "$(find . -name 'test_*.py' -o -name '*_test.py' 2>/dev/null | grep -v '/.git/')" ]; then
+            echo "No test files found"
+            echo "Pytest: NO TESTS"
+          else
+            python -m pytest -q
+            echo "Pytest: PASS"
+          fi
+
+      - name: Quality Summary
+        if: success()
+        run: |
+          echo ""
+          echo "============================================================"
+          echo "              ALL CHECKS PASSED"
+          echo "============================================================"

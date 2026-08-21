@@ -1,0 +1,24 @@
+# Portable Ruff configuration for any Databricks project
+# https://docs.astral.sh/ruff/configuration/
+
+extend-exclude = [
+    ".databricks",
+    "*.egg-info",
+]
+
+# Databricks injects these names automatically at runtime in notebooks/jobs.
+# Declaring them here (rather than per-file-ignores) means F821 respects them
+# in any file, anywhere in the repo, without needing to know folder names.
+builtins = ["spark", "dbutils", "display", "sc", "sqlContext"]
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+]
+
+[lint.flake8-builtins]
+builtins-ignorelist = ["spark", "dbutils", "display", "sc", "sqlContext"]
