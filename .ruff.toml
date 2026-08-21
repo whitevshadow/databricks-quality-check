@@ -6,6 +6,8 @@ extend-exclude = [
     "*.egg-info",
 ]
 
+line-length = 120
+
 # Databricks injects these names automatically at runtime in notebooks/jobs.
 # Declaring them here (rather than per-file-ignores) means F821 respects them
 # in any file, anywhere in the repo, without needing to know folder names.
@@ -19,6 +21,13 @@ select = [
     "I",   # isort
     "UP",  # pyupgrade
 ]
+
+# Exported Databricks notebooks (files starting with "# Databricks notebook
+# source") conventionally run `%pip install` / `dbutils.library.restartPython()`
+# in their own cells before any imports, which is a hard requirement of the
+# Databricks runtime, not sloppy style. Disabling E402 repo-wide keeps this
+# config portable without needing to know which files are notebooks.
+ignore = ["E402"]
 
 [lint.flake8-builtins]
 builtins-ignorelist = ["spark", "dbutils", "display", "sc", "sqlContext"]
